@@ -35,6 +35,8 @@ C_ASSUME_NONNULL_BEGIN
 
 #define CoreAnimationLayerMaxXMinYCorner kCALayerMaxXMinYCorner
 
+#define CoreAnimationLayerMinXMaxYCorner kCALayerMinXMaxYCorner
+
 #define CoreAnimationLayerMinXMinYCorner kCALayerMinXMinYCorner
 
 #endif
