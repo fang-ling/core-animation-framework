@@ -31,6 +31,8 @@ C_ASSUME_NONNULL_BEGIN
 
 #if C_TARGET_OS_APPLE
 
+#define CoreAnimationLayerMaxXMaxYCorner kCALayerMaxXMaxYCorner
+
 #define CoreAnimationLayerMaxXMinYCorner kCALayerMaxXMinYCorner
 
 #define CoreAnimationLayerMinXMinYCorner kCALayerMinXMinYCorner
