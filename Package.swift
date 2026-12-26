@@ -1,13 +1,13 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.2
 
 //===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===//
 //
 //  Package.swift
-//  core-animation-kit
+//  core-animation-framework
 //
 //  Created by Fang Ling on 2026/3/28.
 //
-//  This source file is part of the CoreAnimationKit open source project
+//  This source file is part of the CoreAnimationFramework open source project
 //
 //  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
 //  Licensed under Apache License v2.0
@@ -20,25 +20,21 @@
 
 import PackageDescription
 
-let isDevelopment = false
-
-let dependencies = [
-  ("c-kit", "CKit", "main"),
-  ("core-graphics-kit", "CoreGraphicsKit", "main"),
-  ("java-script-core-kit", "JavaScriptCoreKit", "main"),
-  ("swift-framework", "SwiftFramework", "main")
-]
-
 let package = Package(
-  name: "core-animation-kit",
+  name: "core-animation-framework",
   products: [
-    .library(name: "CoreAnimationKit", targets: ["CoreAnimationKit"])
+    .library(name: "CoreAnimationFramework", targets: ["CoreAnimationFramework"])
   ],
-  dependencies: dependencies.map { isDevelopment ? .package(path: "../\($0.0)") : .package(url: "https://github.com/fang-ling/\($0.0)", branch: $0.2) },
+  dependencies: [
+    .package(path: "../c-framework")
+  ],
   targets: [
     .target(
-      name: "CoreAnimationKit",
-      dependencies: dependencies.map { .product(name: $0.1, package: $0.0) }
+      name: "CoreAnimationFramework",
+      dependencies: [
+        .product(name: "CFramework", package: "c-framework")
+      ],
+      publicHeadersPath: "Includes"
     )
   ]
 )
